@@ -1,0 +1,221 @@
+version: "2025-10-24"
+total_score: 100
+
+categories:
+  응대품질:
+    max_score: 60
+    items:
+      - id: "1.0_greeting"
+        name: "인사"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, -2, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "2.0_reply_greeting"
+        name: "화답인사"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, -3, 0]
+        channels: ["call", "chat"]
+
+      - id: "2.1_discomfort_reply"
+        name: "불편 화답"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, -3, 0]
+        channels: ["call", "chat", "board"]
+        conditional: true
+
+      - id: "3.0_empathy"
+        name: "공감"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, -3, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "4.0_overlap"
+        name: "말겹침"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, -2, 0]
+        channels: ["call"]
+
+      - id: "5.0_no_response"
+        name: "무응답"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, -3, 0]
+        channels: ["call", "chat"]
+
+      - id: "6.1_profanity"
+        name: "욕설/금지어"
+        max_score: 0
+        method: "nlp"
+        is_fail_item: true
+        channels: ["call", "chat", "board"]
+
+      - id: "6.2_sigh"
+        name: "한숨/단선"
+        max_score: 0
+        method: "manual"
+        is_fail_item: true
+        channels: ["call", "chat", "board"]
+
+      - id: "7.1_interruption"
+        name: "말끊기"
+        max_score: 3
+        method: "nlp"
+        deductions: [-3, 0]
+        channels: ["call"]
+
+      - id: "7.2_customer_oriented"
+        name: "고객향 상담"
+        max_score: 3
+        method: "llm"
+        deductions: [-3, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "7.3_speech_ending"
+        name: "상담어미"
+        max_score: 3
+        method: "nlp"
+        deductions: [-3, 0]
+        channels: ["call"]
+
+      - id: "7.4_professional_speech"
+        name: "전문적 화법"
+        max_score: 5
+        method: "llm"
+        deductions: [-3, -1, 0]
+        channels: ["call"]
+
+      - id: "7.5_proactiveness"
+        name: "적극성(회피)"
+        max_score: 5
+        method: "llm"
+        deductions: [-3, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "7.6_convenience"
+        name: "편리(재질의)"
+        max_score: 3
+        method: "llm"
+        deductions: [-3, 0]
+        channels: ["call"]
+
+      - id: "7.7_promptness"
+        name: "신속성"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, -3, 0]
+        channels: ["call", "chat"]
+
+      - id: "7.8_tone"
+        name: "어조"
+        max_score: 3
+        method: "manual"
+        deductions: [-3, 0]
+        channels: ["call"]
+
+  응대내용:
+    max_score: 25
+    items:
+      - id: "8.1_privacy_notice"
+        name: "개인정보 취급 안내"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, -4, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "8.2_personal_info"
+        name: "개인정보 확인"
+        max_score: 5
+        method: "nlp"
+        deductions: [-5, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "8.3_excessive_privacy"
+        name: "과도한 개인정보 확인"
+        max_score: 0
+        method: "manual"
+        is_fail_item: true
+        channels: ["call", "chat", "board"]
+
+      - id: "9.0_accuracy"
+        name: "정확도"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, -3, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "10.1_problem_solving"
+        name: "문제 해결"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, -2, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "10.2_easy_explanation"
+        name: "쉬운 설명"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, -2, 0]
+        channels: ["call", "chat", "board"]
+
+      - id: "10.3_active_response"
+        name: "적극적 응대"
+        max_score: 5
+        method: "llm"
+        deductions: [-4, -2, 0]
+        channels: ["call", "chat", "board"]
+
+  서비스:
+    max_score: 15
+    items:
+      - id: "11.1_cancel_fee"
+        name: "취소 환불 수수료"
+        max_score: 3
+        method: "nlp"
+        deductions: [-3, 0]
+        channels: ["call"]
+        requires_external: true
+
+      - id: "11.2_cancel_amount"
+        name: "취소 금액 안내"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, 0]
+        channels: ["call"]
+        requires_external: true
+
+      - id: "11.3_product_info"
+        name: "상품 정보"
+        max_score: 2
+        method: "nlp"
+        deductions: [-2, 0]
+        channels: ["call"]
+        requires_external: true
+
+      - id: "11.4_cancel_timing"
+        name: "취소 가능 시점"
+        max_score: 5
+        method: "llm"
+        deductions: [-5, 0]
+        channels: ["call"]
+        requires_external: true
+
+thresholds:
+  th_opening_window: 5.0
+  th_closing_window: 20.0
+  th_closing_window_min: 10.0
+  th_disconnect_gap: 3.0
+  th_overlap_min: 0.15
+  th_overlap_pause: 2.0
+  th_no_response: 15.0
+  th_promptness_immediate: 1.0
+  th_promptness_delayed: 3.0
+  th_interruption_silence: 5.0
+  th_speech_ending_count: 3
+  th_nonverbal_count: 2
+  th_formal_response_count: 3

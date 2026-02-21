@@ -1,0 +1,70 @@
+{
+  "call_id": "CALL-TEST-001",
+  "service_id": "musinsa",
+  "channel": "call",
+  "call_start_epoch": 1740063600.0,
+  "call_end_epoch": 1740063658.0,
+  "agent_name": "김철수",
+  "utterances": [
+    {
+      "speaker": "agent",
+      "text": "안녕하세요 패션을 사랑하는 무신사 서포터 김철수입니다 무엇을 도와드릴까요",
+      "start_time": 0.5,
+      "end_time": 4.2
+    },
+    {
+      "speaker": "customer",
+      "text": "네 안녕하세요 주문 취소 좀 하려구요",
+      "start_time": 4.5,
+      "end_time": 6.8
+    },
+    {
+      "speaker": "agent",
+      "text": "네 안녕하세요 감사합니다 주문 취소 문의시군요 고객님의 소중한 개인정보 보호를 위해 몇가지 정보 추가 확인 후 안내 도와드리겠습니다 연락주신 분의 성함과 연락처 말씀 부탁드립니다",
+      "start_time": 7.0,
+      "end_time": 15.5
+    },
+    {
+      "speaker": "customer",
+      "text": "김영희요 010-1234-5678이요",
+      "start_time": 16.0,
+      "end_time": 18.5
+    },
+    {
+      "speaker": "agent",
+      "text": "네 김영희 고객님 확인 감사합니다 주문 취소 관련하여 확인 도와드리겠습니다 잠시만 기다려주시겠습니까",
+      "start_time": 19.0,
+      "end_time": 25.0
+    },
+    {
+      "speaker": "agent",
+      "text": "기다려 주셔서 감사합니다 주문번호 확인되었습니다 취소 진행 도와드리겠습니다",
+      "start_time": 35.0,
+      "end_time": 40.0
+    },
+    {
+      "speaker": "customer",
+      "text": "네 감사합니다",
+      "start_time": 40.5,
+      "end_time": 41.5
+    },
+    {
+      "speaker": "agent",
+      "text": "취소 처리 완료되었습니다 환불은 영업일 기준 3일 이내에 진행됩니다",
+      "start_time": 42.0,
+      "end_time": 47.0
+    },
+    {
+      "speaker": "customer",
+      "text": "네 알겠습니다 감사합니다",
+      "start_time": 47.5,
+      "end_time": 49.0
+    },
+    {
+      "speaker": "agent",
+      "text": "혹시 더 궁금하신 사항은 없으실까요 저는 패션을 사랑하는 무신사 서포터 김철수였습니다 감사합니다",
+      "start_time": 49.5,
+      "end_time": 55.0
+    }
+  ]
+}
